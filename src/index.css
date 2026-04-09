@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 30% 5%;
+    --foreground: 210 40% 96%;
+
+    --card: 230 25% 9%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 230 25% 9%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 230 25% 7%;
+
+    --secondary: 270 60% 55%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 20% 13%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 180 70% 50%;
+    --accent-foreground: 230 25% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 20% 16%;
+    --input: 230 20% 16%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    --neon-blue: 199 89% 48%;
+    --neon-purple: 270 60% 55%;
+    --neon-cyan: 180 70% 50%;
+    --neon-gold: 38 80% 55%;
+    --glass: 230 25% 11%;
+    --glass-border: 230 20% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Prevent horizontal overflow/scrolling caused by 3D elements on mobile */
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+    /* perspective on body causes 3D clipping issues on mobile — moved to individual sections */
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(14, 16, 28, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .neon-glow-blue {
+    box-shadow: 0 0 20px hsl(var(--neon-blue) / 0.3), 0 0 60px hsl(var(--neon-blue) / 0.1);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 0 0 20px hsl(var(--neon-purple) / 0.3), 0 0 60px hsl(var(--neon-purple) / 0.1);
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.3), 0 0 60px hsl(var(--neon-cyan) / 0.1);
+  }
+
+  .neon-glow-gold {
+    box-shadow: 0 0 20px hsl(var(--neon-gold) / 0.3), 0 0 60px hsl(var(--neon-gold) / 0.1);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-blue)), hsl(var(--neon-purple)));
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--neon-gold)), hsl(38 90% 65%), hsl(var(--neon-gold)));
+  }
+
+  .neon-border {
+    border: 1px solid hsl(var(--neon-blue) / 0.3);
+  }
+
+  .glow-line {
+    background: linear-gradient(90deg, transparent, hsl(var(--neon-gold)), transparent);
+    height: 1px;
+  }
+
+  /* ─── 3D Flip Card System ──────────────────────────────── */
+  .flip-card {
+    perspective: 1200px;
+    cursor: pointer;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  /* Hover flip (desktop) */
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  /* Touch/click flip (mobile — toggled via JS) */
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+
+  /* ─── 3D Service Card ──────────────────────────────────── */
+  .service-card-3d {
+    perspective: 800px;
+    cursor: pointer;
+  }
+
+  .service-card-3d-inner {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+
+  .service-card-3d:hover .service-card-3d-inner {
+    transform: translateY(-12px) rotateX(8deg) rotateY(-4deg);
+    box-shadow:
+      0 30px 60px rgba(0,0,0,0.5),
+      0 0 40px hsl(var(--neon-blue) / 0.2);
+  }
+
+  .icon-3d {
+    transition: transform 0.4s ease;
+    transform-style: preserve-3d;
+  }
+
+  .service-card-3d:hover .icon-3d {
+    transform: translateZ(30px) scale(1.15);
+  }
+
+  /* ─── 3D Portfolio Card ────────────────────────────────── */
+  .portfolio-card-3d {
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* ─── Orbital Ring Animations ──────────────────────────── */
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, 0.12);
+    animation: spin3d linear infinite;
+    transform-style: preserve-3d;
+  }
+
+  /* ─── 3D Grid Background ───────────────────────────────── */
+  .perspective-grid {
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(500px) rotateX(60deg) scaleX(2);
+    transform-origin: bottom;
+    opacity: 0.6;
+  }
+
+  /* ─── 3D Contact Form ──────────────────────────────────── */
+  .form-3d {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-1deg);
+    transition: transform 0.5s ease;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.6),
+      0 0 0 1px rgba(255,255,255,0.04),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .form-3d:hover {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  }
+
+  /* Disable heavy 3D tilt on mobile to prevent layout overflow */
+  @media (max-width: 640px) {
+    .form-3d {
+      transform: none;
+    }
+    .form-3d:hover {
+      transform: none;
+    }
+  }
+
+  .input-3d {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.03);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .input-3d:focus {
+    border-color: hsl(var(--neon-blue) / 0.5);
+    box-shadow:
+      inset 0 2px 8px rgba(0,0,0,0.4),
+      0 0 15px hsl(var(--neon-blue) / 0.15);
+  }
+}
+
+@layer utilities {
+  .perspective-800 {
+    perspective: 800px;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-1500 {
+    perspective: 1500px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateZ(0px); }
+  50% { transform: translateY(-20px) translateZ(10px); }
+}
+
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+  33% { transform: translateY(-14px) rotateX(4deg) rotateY(-4deg); }
+  66% { transform: translateY(-8px) rotateX(-3deg) rotateY(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+@keyframes spin3d {
+  from { transform: rotateZ(0deg) rotateX(70deg); }
+  to { transform: rotateZ(360deg) rotateX(70deg); }
+}
+
+@keyframes spin3d-reverse {
+  from { transform: rotateZ(0deg) rotateX(60deg) rotateY(20deg); }
+  to { transform: rotateZ(-360deg) rotateX(60deg) rotateY(20deg); }
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50% { border-radius: 40% 60% 40% 60% / 40% 50% 60% 50%; }
+  75% { border-radius: 60% 40% 60% 40% / 70% 30% 50% 60%; }
+}
+
+@keyframes depth-float {
+  0%, 100% { transform: translateZ(0px) rotateX(0deg); }
+  50% { transform: translateZ(20px) rotateX(2deg); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(hsl(var(--neon-blue) / 0.4), hsl(var(--neon-purple) / 0.4));
+  border-radius: 3px;
+}
