@@ -123,8 +123,8 @@ const Footer = () => (
           >
             Get in Touch
           </h4>
-          <p className="text-muted-foreground text-sm mb-1">hello@gmtechsolutions.com</p>
-          <p className="text-muted-foreground text-sm mb-6">+91 98765 43210</p>
+          <p className="text-muted-foreground text-sm mb-1">bhargav.gmtechsolutions@gmail.com</p>
+          <p className="text-muted-foreground text-sm mb-6">+91 98208 62013</p>
 
           <div className="flex gap-3">
             {socials.map(({ icon: Icon, href, label, color }) => (
