@@ -1,4 +1,4 @@
-import { Globe, Smartphone, Palette } from "lucide-react";
+import { Globe, Smartphone, Palette, CodeXml, ShieldCheck, Cloud } from "lucide-react";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
@@ -22,6 +22,36 @@ const services = [
     colorHsl: "270 60% 55%",
     gradient: "from-purple-500/20 to-violet-600/10",
     accent: "#a78bfa",
+  },
+ {
+    icon: CodeXml, // or Blocks
+    title: "Software Development",
+    description:
+      "Custom software solutions tailored to your business needs. Built with modern technologies for performance and scalability.",
+    color: "var(--neon-purple)",
+    colorHsl: "270 60% 55%",
+    gradient: "from-purple-500/20 to-violet-600/10",
+    accent: "#a78bfa",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud & Backend Infrastructure",
+    description:
+      "Scalable server-side logic and cloud architecture. We build robust APIs and database systems using Firebase, Python, and Node.js.",
+    color: "var(--neon-blue)",
+    colorHsl: "210 100% 50%",
+    gradient: "from-blue-500/20 to-indigo-600/10",
+    accent: "#3b82f6",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Cybersecurity & DevOps",
+    description:
+      "Securing your digital assets with advanced threat protection and automated deployment pipelines for maximum uptime and safety.",
+    color: "var(--neon-green)",
+    colorHsl: "142 70% 45%",
+    gradient: "from-emerald-500/20 to-teal-600/10",
+    accent: "#10b981",
   },
   {
     icon: Palette,

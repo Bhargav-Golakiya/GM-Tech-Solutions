@@ -8,10 +8,11 @@ interface FlipCardProps {
   name: string;
   role: string;
   description: string;
+  linkedin: string; // Dynamic LinkedIn prop
   delay?: number;
 }
 
-const FlipCard = ({ image, name, role, description, delay = 0 }: FlipCardProps) => {
+const FlipCard = ({ image, name, role, description, linkedin, delay = 0 }: FlipCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [flipped, setFlipped] = useState(false);
@@ -29,7 +30,6 @@ const FlipCard = ({ image, name, role, description, delay = 0 }: FlipCardProps) 
       <div className="flip-card-inner">
         {/* ── Front ── */}
         <div className="flip-card-front glass-card flex flex-col items-center justify-center p-6 sm:p-8 h-full">
-          {/* Glow behind image */}
           <div
             className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-700 rounded-2xl"
             style={{
@@ -93,22 +93,21 @@ const FlipCard = ({ image, name, role, description, delay = 0 }: FlipCardProps) 
           </p>
           <p className="text-muted-foreground text-sm text-center leading-relaxed">{description}</p>
 
-          <div className="mt-4 sm:mt-6 flex gap-3">
-            {["LinkedIn", "GitHub"].map((s) => (
-              <a
-                key={s}
-                href="https://www.linkedin.com/in/bhargav-golakiya"
-                className="text-xs px-3 py-1.5 rounded-lg transition-all duration-200"
-                style={{
-                  background: "rgba(167,139,250,0.12)",
-                  border: "1px solid rgba(167,139,250,0.25)",
-                  color: "hsl(var(--neon-purple))",
-                }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                {s}
-              </a>
-            ))}
+          <div className="mt-4 sm:mt-6 flex justify-center">
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs px-4 py-2 rounded-lg transition-all duration-200 hover:brightness-125"
+              style={{
+                background: "rgba(167,139,250,0.12)",
+                border: "1px solid rgba(167,139,250,0.25)",
+                color: "hsl(var(--neon-purple))",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              LinkedIn
+            </a>
           </div>
         </div>
       </div>
@@ -160,6 +159,7 @@ const AboutSection = () => {
             name="Bhargav Golakiya"
             role="Co-Founder & Developer"
             description="Passionate full-stack developer with expertise in building scalable web applications and modern mobile solutions."
+            linkedin="https://www.linkedin.com/in/bhargav-golakiya"
             delay={0.1}
           />
           <FlipCard
@@ -167,6 +167,7 @@ const AboutSection = () => {
             name="Shubham Mehta"
             role="Co-Founder & Developer"
             description="Creative technologist specializing in UI/UX design and mobile app development with a keen eye for detail."
+            linkedin="https://www.linkedin.com/in/shubham-mehta-link" // Update with Shubham's actual link
             delay={0.3}
           />
         </div>

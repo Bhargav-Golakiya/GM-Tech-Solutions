@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Twitter, Instagram, ArrowUp } from "lucide-react";
+import { Linkedin, Instagram, ArrowUp } from "lucide-react";
 import gmLogo from "@/assets/gm-logo.png";
 
 const footerLinks = {
@@ -12,16 +12,15 @@ const footerLinks = {
   Services: [
     { label: "Web Development", href: "#services" },
     { label: "Mobile Apps", href: "#services" },
-    { label: "UI/UX Design", href: "#services" },
+    { label: "Software Development", href: "#services" },
+    { label: "Cybersecurity & DevOps", href: "#services" },
     { label: "Consulting", href: "#contact" },
   ],
 };
 
 const socials = [
   { icon: Linkedin, href: "#", label: "LinkedIn", color: "#0077b5" },
-  { icon: Twitter, href: "#", label: "Twitter", color: "#1da1f2" },
-  { icon: Instagram, href: "#", label: "Instagram", color: "#e1306c" },
-  { icon: Github, href: "#", label: "GitHub", color: "#e2e8f0" },
+  { icon: Instagram, href: "https://www.instagram.com/gm.tech.solutions/?utm_source=ig_web_button_share_sheet", label: "Instagram", color: "#e1306c" },
 ];
 
 const Footer = () => (
