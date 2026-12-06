@@ -258,7 +258,7 @@ const NotFound = () => {
           className="flex flex-col sm:flex-row gap-4 items-center"
         >
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-105"
             style={{
               background: "linear-gradient(135deg, hsl(199 89% 48%), hsl(270 60% 55%))",
